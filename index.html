@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071225">
+<title>MIZAN | ميزان</title>
+<style>
+:root{--bg:#071225;--panel:#0e1d35;--panel2:#142947;--line:#29466c;--txt:#edf5ff;--muted:#a8bad4;--mint:#42dfbf;--blue:#38a5ff;--gold:#f4cb68}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#17365e 0,transparent 42%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer;color:var(--txt);border:1px solid var(--line);background:#142947;border-radius:11px;padding:10px 13px}button:hover{filter:brightness(1.16)}button.primary{background:linear-gradient(110deg,#39d9b7,#299bff);color:#041426;border:0;font-weight:800}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh;max-width:1600px;margin:auto}.side{padding:17px 13px;border-left:1px solid var(--line);background:#08162b;display:flex;flex-direction:column;gap:14px}.brand{text-align:center;padding:17px 8px;border:1px solid var(--line);border-radius:17px}.brand b{display:block;font-size:29px;letter-spacing:3px;color:var(--mint)}.brand strong{font-size:20px}.brand small,.muted,.small{color:var(--muted)}.nav{display:grid;gap:8px}.nav button{text-align:right;background:transparent}.nav button.active{background:#123c4b;border-color:var(--mint);color:#75f2d8}.nav button span{display:inline-block;width:30px}.side-note{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--muted);font-size:12px;line-height:1.8}
+main{padding:23px;min-width:0}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.top h1{margin:0;font-size:clamp(24px,3vw,35px)}.top p{margin:4px 0;color:var(--muted)}.pill{border:1px solid var(--line);padding:6px 11px;border-radius:99px;color:#79e9d4;font-size:12px;white-space:nowrap}.page{display:none}.page.active{display:block}.panel{background:linear-gradient(145deg,#10213d,#0b1930);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.subject{border:1px solid var(--line);border-radius:19px;padding:23px;min-height:190px;background:linear-gradient(135deg,#104239,#0d1b34)}.subject.math{background:linear-gradient(135deg,#153f6c,#0d1b34)}.subject .ico{font-size:37px}.subject h2{margin:8px 0}.subject p{color:var(--muted);line-height:1.8}.subject button{margin-top:8px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 13px}.section-title h2,.section-title h3{margin:0}.chem-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(315px,1fr);gap:13px}.element-panel{grid-column:2;grid-row:1}.reaction-panel{grid-column:1;grid-row:1;min-height:470px}.field{width:100%;background:#08162b;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--txt);outline:none}.field:focus{border-color:var(--blue)}.tools{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.tools button.active{background:#1764a5;border-color:#4cbcff}.periodic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.el{padding:7px 1px;min-height:49px;border-radius:8px;background:#18385a;border:1px solid #3e79ad;color:white;font-weight:800}.el small{display:block;font-size:9px;font-weight:500;color:#d4e5f8}.el.selected{outline:2px solid var(--mint);background:#12675e}.selected-list{display:flex;flex-wrap:wrap;gap:7px;min-height:32px;margin:10px 0}.tag{background:#164c50;border:1px solid #2ccdb5;border-radius:99px;padding:5px 10px;font-size:12px}.dropzone{border:1px dashed #3a9fbd;border-radius:14px;min-height:180px;display:grid;place-items:center;text-align:center;padding:17px;color:var(--muted);margin:12px 0}.dropzone strong{display:block;color:var(--txt);font-size:18px;margin-bottom:7px}.result{background:#0b2c35;border:1px solid #1b947e;border-radius:13px;padding:13px;margin-top:11px;line-height:1.8}.result.warn{background:#302a16;border-color:#8c7531}.equation{font-size:21px;direction:ltr;text-align:center;font-weight:800;margin:9px}.solve-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr);gap:13px}.inputrow{display:flex;gap:8px;align-items:center}.steps{line-height:2.1}.step{padding:8px;border-bottom:1px solid #203957}.answer{font-size:25px;color:#6ce9c4;text-align:center;font-weight:800;padding:12px}.graph{width:100%;height:390px;background:#08162b;border:1px solid var(--line);border-radius:13px;display:block}.graph-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.notice{color:var(--muted);font-size:12px;line-height:1.8;margin-top:10px}.preview{max-width:100%;max-height:150px;border-radius:10px;display:none;margin-top:9px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{border-left:0;border-bottom:1px solid var(--line);padding:9px}.brand{display:none}.nav{grid-template-columns:repeat(4,1fr)}.nav button{text-align:center;padding:8px 3px;font-size:12px}.nav button span{display:block;width:auto}.side-note{display:none}.chem-layout{grid-template-columns:1fr}.element-panel,.reaction-panel{grid-column:1;grid-row:auto}.periodic{grid-template-columns:repeat(6,minmax(0,1fr))}.solve-layout{grid-template-columns:1fr}main{padding:14px}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.periodic{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{padding:12px}.graph{height:300px}.inputrow{flex-wrap:wrap}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#071225">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ميزان">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW:', err));
+  });
+}
+</script>
+</head>
+<body><div class="app">
+<aside class="side"><div class="brand"><b>MIZAN</b><strong>مِيزان</strong><small>مساعدك الدراسي الذكي</small></div>
+<nav class="nav">
+<button class="active" data-page="home"><span>⌂</span>الرئيسية</button>
+<button data-page="chem"><span>⚗</span>الكيمياء</button>
+<button data-page="math"><span>▦</span>الرياضيات</button>
+<button data-page="graph"><span>⌁</span>الرسوم</button>
+</nav><div class="side-note">منصة تعليمية لطلاب المتوسط والثانوي.<br>هذه نسخة تجريبية تعمل محلياً في المتصفح.</div></aside>
+<main><header class="top"><div><h1 id="pageTitle">مرحباً بك في ميزان</h1><p id="pageSub">اختر المادة وابدأ التعلّم بطريقة تفاعلية</p></div><span class="pill">نسخة أولية قابلة للتطوير</span></header>
+
+<section class="page active" id="home"><div class="cards">
+<article class="subject"><div class="ico">⚗️</div><h2>المساعد الكيميائي</h2><p>اختر العناصر من الجدول الدوري واستكشف أمثلة التفاعلات الكيميائية ونواتجها.</p><button class="primary" onclick="showPage('chem')">دخول إلى الكيمياء ←</button></article>
+<article class="subject math"><div class="ico">📐</div><h2>المساعد الرياضي</h2><p>حل معادلات خطية بسيطة، واعرض خطوات الحل، وارسم الدوال بيانياً.</p><button class="primary" onclick="showPage('math')">دخول إلى الرياضيات ←</button></article></div>
+<div class="panel" style="margin-top:15px"><h3>ماذا يقدم ميزان؟</h3><p class="muted">كتابة المسائل أو إرفاق صورة لها، أدوات كيمياء ورياضيات، ورسوم بيانية تفاعلية. معالجة الصور والذكاء الاصطناعي المتقدم ستضاف عند ربط خدماتها.</p></div></section>
+
+<section class="page" id="chem"><div class="chem-layout">
+<div class="panel element-panel"><div class="section-title"><h3>جدول العناصر</h3><span class="pill">اختر العناصر</span></div>
+<input class="field" id="elementSearch" placeholder="ابحث باسم العنصر أو رمزه..." oninput="renderElements()">
+<div class="tools"><button class="active" id="allFilter" onclick="setFilter('all')">الكل</button><button id="metalFilter" onclick="setFilter('metal')">فلزات</button><button id="nonFilter" onclick="setFilter('nonmetal')">لافلزات</button></div>
+<div class="periodic" id="periodic"></div><p class="small">اضغط على العنصر لإضافته أو إزالته من الاختيار.</p></div>
+<div class="panel reaction-panel"><div class="section-title"><h2>منطقة التفاعل</h2><span class="pill">مختبر افتراضي</span></div>
+<div class="dropzone"><div><div style="font-size:43px">⚗️</div><strong>اختر العناصر من الجدول على اليمين</strong><span>ستظهر اختياراتك هنا ونتيجة الاختبار</span></div></div>
+<div class="selected-list" id="selectedList"><span class="muted small">لم تختر عناصر بعد</span></div>
+<button class="primary" onclick="testReaction()">اختبر التفاعل</button> <button onclick="clearElements()">مسح الاختيار</button>
+<div id="chemResult" class="notice">ملاحظة: الحكم على التفاعل يعتمد على الظروف مثل الحرارة والتركيز والحالة الفيزيائية؛ النتائج هنا أمثلة تعليمية محدودة وليست محاكاة كيميائية شاملة.</div>
+</div></div></section>
+
+<section class="page" id="math"><div class="solve-layout">
+<div class="panel"><div class="section-title"><h2>حل المعادلات</h2><span class="pill">الجبر</span></div>
+<div class="tools"><button class="active">معادلة خطية</button><button onclick="showPage('graph')">رسم بياني</button><button onclick="setMathExample('3/4 + 1/2')">كسور</button></div>
+<label class="small" for="mathInput">اكتب معادلة خطية مثل 2x + 3 = 11</label>
+<div class="inputrow" style="margin-top:8px"><input class="field" id="mathInput" value="2x + 3 = 11"><button class="primary" onclick="solveMath()">حل</button></div>
+<div style="margin-top:12px"><label class="upload"><input type="file" accept="image/*" hidden onchange="previewImage(this,'mathPreview')"><button type="button">📷 إرفاق صورة سؤال</button></label><img id="mathPreview" class="preview"></div>
+<div id="mathResult" class="result"><b>مثال توضيحي</b><div class="steps">نطرح 3 من الطرفين، ثم نقسم الطرفين على 2.</div><div class="answer">x = 4</div></div>
+<p class="notice">الحل الآلي في هذه النسخة يدعم المعادلات الخطية البسيطة ذات متغير واحد. قراءة الصور غير مفعّلة بعد.</p></div>
+<div class="panel"><h3>أدوات سريعة</h3><div class="tools"><button onclick="setMathExample('2x + 3 = 11')">معادلة</button><button onclick="setMathExample('5x - 7 = 8')">طرح وضرب</button><button onclick="setMathExample('x/3 + 2 = 6')">قسمة</button><button onclick="setMathExample('3/4 + 1/2')">كسور</button></div>
+<h3 style="margin-top:20px">كيف يعمل الحل؟</h3><p class="muted" style="line-height:1.9">يعرض ميزان خطوات مبسطة لمعادلات خطية قابلة للتحليل، ويساعدك على فهم العملية التي أجريت على طرفي المعادلة.</p></div></div></section>
+
+<section class="page" id="graph"><div class="panel"><div class="section-title"><h2>الرسوم البيانية</h2><span class="pill">رسم تفاعلي</span></div>
+<label class="small" for="functionInput">أدخل دالة بدلالة x مثل: 2*x+3 أو x^2 أو -x+4</label>
+<div class="inputrow" style="margin-top:8px"><input id="functionInput" class="field" value="2*x+3"><button class="primary" onclick="drawGraph()">ارسم</button></div>
+<div class="graph-controls"><button onclick="setFunction('2*x+3')">خطي</button><button onclick="setFunction('x^2')">تربيعي</button><button onclick="setFunction('-x+4')">تنازلي</button><button onclick="zoomGraph(1.25)">تكبير +</button><button onclick="zoomGraph(.8)">تصغير −</button><button onclick="resetGraph()">إعادة ضبط</button></div>
+<canvas id="graphCanvas" class="graph"></canvas><p id="graphStatus" class="small">غيّر الدالة ثم اضغط «ارسم». استخدم * للضرب و ^ للأس.</p>
+<div class="notice">الرسم يدعم الدوال العددية الأساسية فقط في هذه النسخة التجريبية، وليس محللاً رمزياً كاملاً.</div></div></section>
+</main></div>
+<script>
+const pages={home:['مرحباً بك في ميزان','اختر المادة وابدأ التعلّم بطريقة تفاعلية'],chem:['المساعد الكيميائي','اختر العناصر واختبر أمثلة التفاعلات'],math:['المساعد الرياضي','أدخل معادلتك وشاهد خطوات الحل'],graph:['الرسوم البيانية','ارسم الدوال وغيّرها وتفاعل مع المنحنى']};
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=pages[id][0];document.getElementById('pageSub').textContent=pages[id][1];if(id==='graph')drawGraph()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const elements=[['H','هيدروجين','nonmetal'],['He','هيليوم','nonmetal'],['Li','ليثيوم','metal'],['Be','بيريليوم','metal'],['B','بورون','nonmetal'],['C','كربون','nonmetal'],['N','نيتروجين','nonmetal'],['O','أكسجين','nonmetal'],['F','فلور','nonmetal'],['Ne','نيون','nonmetal'],['Na','صوديوم','metal'],['Mg','مغنيسيوم','metal'],['Al','ألومنيوم','metal'],['Si','سيليكون','nonmetal'],['P','فوسفور','nonmetal'],['S','كبريت','nonmetal'],['Cl','كلور','nonmetal'],['Ar','أرجون','nonmetal'],['K','بوتاسيوم','metal'],['Ca','كالسيوم','metal'],['Fe','حديد','metal'],['Cu','نحاس','metal'],['Zn','زنك','metal'],['Ag','فضة','metal'],['Au','ذهب','metal']];
+let selected=[],filter='all';
+function setFilter(f){filter=f;['all','metal','nonmetal'].forEach(x=>document.getElementById(x==='all'?'allFilter':x==='metal'?'metalFilter':'nonFilter').classList.toggle('active',x===f));renderElements()}
+function renderElements(){let q=(document.getElementById('elementSearch').value||'').toLowerCase();let host=document.getElementById('periodic');host.innerHTML='';elements.filter(e=>(filter==='all'||e[2]===filter)&&(e[0].toLowerCase().includes(q)||e[1].includes(q))).forEach(e=>{let b=document.createElement('button');b.className='el'+(selected.some(s=>s[0]===e[0])?' selected':'');b.innerHTML=e[0]+'<small>'+e[1]+'</small>';b.onclick=()=>toggleElement(e);host.appendChild(b)})}
+function toggleElement(e){selected.some(s=>s[0]===e[0])?selected=selected.filter(s=>s[0]!==e[0]):selected.push(e);renderElements();document.getElementById('selectedList').innerHTML=selected.length?selected.map(e=>`<span class="tag">${e[0]} · ${e[1]}</span>`).join(''):'<span class="muted small">لم تختر عناصر بعد</span>'}
+function clearElements(){selected=[];renderElements();document.getElementById('selectedList').innerHTML='<span class="muted small">لم تختر عناصر بعد</span>';document.getElementById('chemResult').innerHTML='تم مسح الاختيار.'}
+function testReaction(){let syms=selected.map(e=>e[0]).sort().join('+'),r=document.getElementById('chemResult');let known={'H+O':['يوجد مثال تفاعل معروف عند توافر الظروف المناسبة.','2H₂ + O₂ → 2H₂O','يتحد الهيدروجين مع الأكسجين لتكوين الماء.'],'Na+Cl':['يوجد تفاعل تكوين مركب أيوني.','2Na + Cl₂ → 2NaCl','يتكون كلوريد الصوديوم.'],'Fe+O':['يمكن أن يتفاعل الحديد مع الأكسجين بوجود ظروف مناسبة.','4Fe + 3O₂ → 2Fe₂O₃','يتكون أكسيد الحديد؛ وقد تختلف النواتج حسب الظروف.'],'C+O':['يحترق الكربون في الأكسجين عند توافر شروط الاحتراق.','C + O₂ → CO₂','يتكون ثاني أكسيد الكربون في الاحتراق الكامل.']};let key=syms==='H+O'?'H+O':syms==='Cl+Na'?'Na+Cl':syms==='Fe+O'?'Fe+O':syms==='C+O'?'C+O':null;if(!selected.length){r.className='result warn';r.textContent='اختر عنصرين على الأقل أولاً.'}else if(key){let a=known[key];r.className='result';r.innerHTML='<b>'+a[0]+'</b><div class="equation">'+a[1]+'</div>'+a[2]+'<p class="small">هذا مثال تعليمي؛ حدوث التفاعل وسرعته يعتمدان على ظروف التجربة.</p>'}else{r.className='result warn';r.innerHTML='<b>لا توجد نتيجة مؤكدة في قاعدة الأمثلة الحالية.</b><br>هذا لا يعني بالضرورة عدم حدوث تفاعل؛ يلزم تحديد الظروف الكيميائية والتحقق من النواتج.'}}
+function setMathExample(v){document.getElementById('mathInput').value=v;solveMath()}
+function solveMath(){let s=document.getElementById('mathInput').value.replace(/\s/g,'').replace(/−/g,'-');let out=document.getElementById('mathResult');if(s.includes('/')&&!s.includes('=')){try{let parts=s.split('+');if(parts.length===2){let frac=t=>{let a=t.split('/');return a.length===2?[+a[0],+a[1]]:[+a[0],1]};let a=frac(parts[0]),b=frac(parts[1]),n=a[0]*b[1]+b[0]*a[1],d=a[1]*b[1],g=(x,y)=>y?g(y,x%y):Math.abs(x);let z=g(n,d);out.innerHTML=`<b>جمع الكسور</b><div class="steps">نوحّد المقامات: ${a[0]}/${a[1]} = ${a[0]*b[1]}/${d}، و ${b[0]}/${b[1]} = ${b[0]*a[1]}/${d}.<br>نجمع البسطين: ${n}/${d}.</div><div class="answer">${n/z}/${d/z}</div>`;return}}}catch(e){}}
+let m=s.match(/^([+-]?(?:\d+(?:\.\d+)?)?)\*?x([+-]\d+(?:\.\d+)?)?=([+-]?\d+(?:\.\d+)?)$/i);if(!m){m=s.match(/^x\/(\d+(?:\.\d+)?)\+([+-]?\d+(?:\.\d+)?)=([+-]?\d+(?:\.\d+)?)$/i);if(m){let d=+m[1],b=+m[2],c=+m[3],x=(c-b)*d;out.innerHTML=`<b>خطوات الحل</b><div class="steps">المعادلة: x/${d} + ${b} = ${c}<br>نطرح ${b} من الطرفين: x/${d} = ${c-b}<br>نضرب الطرفين في ${d}.</div><div class="answer">x = ${x}</div>`;return}}
+if(!m){out.className='result warn';out.textContent='لم أتعرف على الصيغة. جرّب مثالاً مثل 2x + 3 = 11 أو x/3 + 2 = 6.';return}
+let a=m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:+m[1],b=m[2]?+m[2]:0,c=+m[3];if(!a){out.textContent='معامل x يجب ألا يساوي صفراً.';return}let x=(c-b)/a;out.className='result';out.innerHTML=`<b>خطوات الحل</b><div class="steps">المعادلة: ${a}x ${b<0?'- '+Math.abs(b):'+ '+b} = ${c}<br>ننقل العدد ${b} للطرف الآخر: ${a}x = ${c-b}<br>نقسم الطرفين على ${a}.</div><div class="answer">x = ${Number(x.toFixed(6))}</div>`}
+function previewImage(input,id){let f=input.files&&input.files[0];if(!f)return;let img=document.getElementById(id);img.src=URL.createObjectURL(f);img.style.display='block'}
+let scale=24;
+function setFunction(v){document.getElementById('functionInput').value=v;drawGraph()}
+function zoomGraph(f){scale=Math.max(8,Math.min(65,scale*f));drawGraph()}
+function resetGraph(){scale=24;drawGraph()}
+function drawGraph(){let c=document.getElementById('graphCanvas');if(!c)return;let rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=rect.width*dpr;c.height=rect.height*dpr;let ctx=c.getContext('2d');ctx.scale(dpr,dpr);let w=rect.width,h=rect.height,cx=w/2,cy=h/2;ctx.clearRect(0,0,w,h);ctx.strokeStyle='rgba(170,200,235,.13)';ctx.lineWidth=1;for(let x=cx%scale;x<w;x+=scale){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=cy%scale;y<h;y+=scale){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.strokeStyle='#d7e7ff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,h);ctx.stroke();ctx.fillStyle='#b8cce5';ctx.font='12px sans-serif';ctx.fillText('x',w-14,cy-8);ctx.fillText('y',cx+8,14);
+let expr=document.getElementById('functionInput').value.replace(/\^/g,'**').replace(/(\d)(x)/g,'$1*$2').replace(/\bx\b/g,'x');try{let fn=new Function('x','return ('+expr+')');ctx.strokeStyle='#36a9ff';ctx.lineWidth=3;ctx.beginPath();let started=false;for(let px=0;px<w;px++){let x=(px-cx)/scale,y=fn(x),py=cy-y*scale;if(!Number.isFinite(py)||Math.abs(py)>h*4){started=false;continue}if(!started){ctx.moveTo(px,py);started=true}else ctx.lineTo(px,py)}ctx.stroke();document.getElementById('graphStatus').textContent='الرسم الحالي: y = '+document.getElementById('functionInput').value}catch(e){document.getElementById('graphStatus').textContent='تعذر قراءة الدالة. جرّب 2*x+3 أو x^2 أو -x+4.'}}
+window.addEventListener('resize',()=>{if(document.getElementById('graph').classList.contains('active'))drawGraph()});
+renderElements();solveMath();
+</script></body></html>
